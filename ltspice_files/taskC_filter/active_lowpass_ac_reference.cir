@@ -1,0 +1,25 @@
+* Task C reference netlist: inverting active low-pass filter, AC analysis
+* The op-amp is represented by a limited behavioral voltage source.
+* Use this as a reference for connection and analysis settings.
+* For the report, verify the circuit in LTspice GUI with a selected op-amp model.
+
+.param R1=10k
+.param Rf=10k
+.param C=0.01u
+
+Vin in 0 AC 1
+
+Rin in vminus {R1}
+Rf out vminus {Rf}
+Cf out vminus {C}
+
+* Non-inverting input grounded
+Rbias vplus 0 1Meg
+
+* Limited ideal op-amp approximation, +/-10 V output limit
+BOP out 0 V=limit(1e6*(V(vplus)-V(vminus)),-10,10)
+
+.ac dec 100 10 1Meg
+
+.backanno
+.end

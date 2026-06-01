@@ -1,0 +1,16 @@
+* Task A reference circuit: RC low-pass filter for AC and transient analysis
+* Use this file as a connection/reference netlist.
+* For report figures, recreate or verify the circuit in LTspice GUI.
+
+V1 in 0 AC 1 PULSE(0 1 0 1u 1u 50m 100m)
+R1 in out 10k
+C1 out 0 0.01u
+
+* AC analysis: gain and phase
+.ac dec 100 10 1Meg
+
+* Transient analysis: step response
+.tran 0 0.05 0 10u
+
+.backanno
+.end

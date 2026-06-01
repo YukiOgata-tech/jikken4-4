@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+  <rect width="100%" height="100%" fill="white"/>
+  <style>
+    .wire { stroke:#111; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .thin { stroke:#111; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .text { font-family: Arial, Helvetica, sans-serif; font-size:28px; fill:#111; }
+    .small { font-family: Arial, Helvetica, sans-serif; font-size:22px; fill:#111; }
+    .node { fill:#111; }
+  </style>
+
+  <!-- input and input resistor -->
+  <text x="55" y="255" class="text">Vin</text>
+  <line x1="115" y1="245" x2="175" y2="245" class="wire"/>
+  <polyline points="175,245 190,220 215,270 240,220 265,270 290,220 315,270 330,245" class="wire"/>
+  <line x1="330" y1="245" x2="410" y2="245" class="wire"/>
+  <text x="220" y="200" class="text">R1</text>
+
+  <!-- summing node -->
+  <circle cx="410" cy="245" r="6" class="node"/>
+
+  <!-- op amp -->
+  <polygon points="470,150 470,340 660,245" fill="none" stroke="#111" stroke-width="3"/>
+  <line x1="410" y1="245" x2="470" y2="245" class="wire"/>
+  <text x="490" y="235" class="text">−</text>
+  <line x1="470" y1="300" x2="410" y2="300" class="wire"/>
+  <text x="490" y="312" class="text">+</text>
+  <line x1="660" y1="245" x2="825" y2="245" class="wire"/>
+  <text x="835" y="255" class="text">Vout</text>
+
+  <!-- non-inverting input grounded -->
+  <line x1="410" y1="300" x2="410" y2="365" class="wire"/>
+  <line x1="380" y1="365" x2="440" y2="365" class="wire"/>
+  <line x1="390" y1="382" x2="430" y2="382" class="wire"/>
+  <line x1="400" y1="399" x2="420" y2="399" class="wire"/>
+  <text x="320" y="385" class="small">GND</text>
+
+  <!-- feedback branch to output -->
+  <line x1="410" y1="245" x2="410" y2="95" class="wire"/>
+  <line x1="410" y1="95" x2="500" y2="95" class="wire"/>
+  <polyline points="500,95 515,70 540,120 565,70 590,120 615,70 640,120 655,95" class="wire"/>
+  <line x1="655" y1="95" x2="745" y2="95" class="wire"/>
+  <line x1="745" y1="95" x2="745" y2="245" class="wire"/>
+  <text x="565" y="55" class="text">Rf</text>
+
+  <!-- capacitor in parallel with Rf -->
+  <line x1="410" y1="155" x2="525" y2="155" class="wire"/>
+  <line x1="525" y1="130" x2="525" y2="180" class="wire"/>
+  <line x1="555" y1="130" x2="555" y2="180" class="wire"/>
+  <line x1="555" y1="155" x2="745" y2="155" class="wire"/>
+  <text x="565" y="145" class="text">C</text>
+
+  <!-- supply labels -->
+  <line x1="565" y1="135" x2="565" y2="105" class="thin"/>
+  <text x="575" y="130" class="small">+V</text>
+  <line x1="565" y1="355" x2="565" y2="385" class="thin"/>
+  <text x="575" y="385" class="small">−V</text>
+
+  <text x="220" y="470" class="small">反転形アクティブローパスフィルタ</text>
+  <text x="220" y="500" class="small">帰還インピーダンス: Zf = Rf // 1/(sC)</text>
+</svg>

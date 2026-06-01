@@ -1,0 +1,31 @@
+* Task B reference netlist: Wien bridge oscillator
+* The op-amp is represented by a limited behavioral voltage source.
+* Use this as a reference for connection and analysis settings.
+* For the report, verify the circuit in LTspice GUI with a selected op-amp model.
+
+.param R=30k
+.param C=5305p
+.param Ra=30k
+.param Rb=100k
+
+* Wien bridge positive feedback network
+C1 out nser {C}
+R1 nser vplus {R}
+R2 vplus 0 {R}
+C2 vplus 0 {C}
+
+* Non-inverting amplifier negative feedback network
+Rb out vminus {Rb}
+Ra vminus 0 {Ra}
+
+* Limited ideal op-amp approximation, +/-10 V output limit
+BOP out 0 V=limit(1e5*(V(vplus)-V(vminus)),-10,10)
+
+* Small initial condition to start oscillation
+.ic V(vplus)=1m V(out)=0
+
+* Observe startup and steady-state oscillation
+.tran 0 0.2 0 1u startup
+
+.backanno
+.end
