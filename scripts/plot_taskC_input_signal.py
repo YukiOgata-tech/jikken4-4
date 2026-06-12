@@ -7,6 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+plt.rcParams["font.family"] = "Hiragino Sans"
+plt.rcParams["axes.unicode_minus"] = False
+
 
 def main() -> None:
     csv_path = Path("outputs/data/taskC_noisy_input.csv")
@@ -19,7 +22,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     ax.plot(t, v, lw=1.0)
-    ax.set_title("Task C Input Signal: 100 Hz Sine + 10 kHz Noise")
+    ax.set_title("課題C 入力信号: 100 Hz正弦波 + 10 kHzノイズ")
     ax.set_xlabel("Time [s]")
     ax.set_ylabel("Voltage [V]")
     ax.grid(True, ls=":", lw=0.6)
@@ -36,7 +39,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     ax.plot(freq, amp, lw=1.0)
-    ax.set_title("Task C Input Signal Spectrum")
+    ax.set_title("課題C 入力信号の周波数成分")
     ax.set_xlabel("Frequency [Hz]")
     ax.set_ylabel("Amplitude [V]")
     ax.grid(True, ls=":", lw=0.6)
